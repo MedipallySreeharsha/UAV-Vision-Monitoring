@@ -119,7 +119,7 @@ The Streamlit dashboard provides an interactive interface for exploring object t
 
 ![UAV Vision Counting Output](docs/screenshots/counting_output.png)
 
-*Add both screenshots to `docs/screenshots/` using the filenames shown above.*
+Both screenshots are available in the docs/screenshots/ directory.
 
 ## 📂 Project Structure
 
