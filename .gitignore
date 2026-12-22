@@ -1,0 +1,45 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Model weights
+*.pt
+*.onnx
+*.engine
+
+# Large video files
+input/*.mp4
+output/*.mp4
+*.avi
+*.mov
+
+# Generated images
+results/*.jpg
+results/*.jpeg
+results/*.png
+
+# Temporary files
+*.log
+*.tmp
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml

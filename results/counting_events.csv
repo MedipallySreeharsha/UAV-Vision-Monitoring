@@ -1,0 +1,5 @@
+Frame,Timestamp,Track_ID,Object,Direction,Confidence
+28,0.933,5,person,TOP_TO_BOTTOM,0.682
+53,1.767,1,person,TOP_TO_BOTTOM,0.133
+67,2.233,3,person,TOP_TO_BOTTOM,0.11
+209,6.967,11,person,BOTTOM_TO_TOP,0.327

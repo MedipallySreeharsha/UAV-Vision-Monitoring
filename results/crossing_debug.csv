@@ -1,0 +1,5 @@
+Frame,Track_ID,Object,Previous_Y,Current_Y,Direction
+28,5,person,248.38,251.5,TOP_TO_BOTTOM
+53,1,person,249.37,251.57,TOP_TO_BOTTOM
+67,3,person,245.33,258.28,TOP_TO_BOTTOM
+209,11,person,254.87,241.92,BOTTOM_TO_TOP
