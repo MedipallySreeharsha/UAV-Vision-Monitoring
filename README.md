@@ -1,480 +1,262 @@
-\# UAV Vision – Drone-Based Object Detection and Monitoring
+# 🚁 UAV Vision – Drone-Based Object Detection and Monitoring
 
+An AI-powered aerial video analysis system for detecting, tracking, and counting objects in drone footage using **Python, OpenCV, YOLO11 Nano, and ByteTrack**.
 
+[![Python](https://img.shields.io/badge/Python-3.11-blue)](https://www.python.org/)
+[![YOLO](https://img.shields.io/badge/YOLO11-Nano-green)](https://github.com/ultralytics/ultralytics)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-red)](https://opencv.org/)
+[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B)](https://streamlit.io/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
 
-An AI-powered aerial video analysis prototype for detecting, tracking, and counting objects in drone footage using Python, OpenCV, YOLO11 Nano, and ByteTrack.
+## 📌 Project Overview
 
+UAV Vision is a computer vision prototype designed to analyze aerial video footage and monitor objects across video frames.
 
+The system combines overlapping tiled inference to improve the detection of small objects, YOLO11 Nano for object detection, ByteTrack for object identity tracking, and virtual line-crossing logic for directional counting.
 
-\## Project Overview
+An interactive Streamlit dashboard presents tracking paths, counting results, video analytics, and system information.
 
+## ✨ Key Features
 
+- Aerial video loading and frame preprocessing.
+- YOLO11 Nano object detection.
+- Overlapping tiled inference for small-object detection.
+- Non-Maximum Suppression (NMS) for duplicate removal.
+- ByteTrack-based multi-object tracking.
+- Persistent object tracking IDs.
+- Virtual line-crossing detection.
+- Directional object counting.
+- Annotated video generation.
+- CSV-based detection, tracking, and counting reports.
+- Interactive Streamlit dashboard with tracking visualization and analytics.
 
-UAV Vision is a computer vision project that analyzes aerial video footage to identify and monitor objects across video frames.
+## 🏗️ System Architecture
 
+```text
+          AERIAL VIDEO INPUT
+                  |
+                  v
+          VIDEO PREPROCESSING
+                  |
+                  v
+        OVERLAPPING TILED INFERENCE
+                  |
+                  v
+          YOLO11 NANO DETECTION
+                  |
+                  v
+       NON-MAXIMUM SUPPRESSION
+                  |
+                  v
+          BYTETRACK TRACKING
+                  |
+                  v
+        VIRTUAL LINE-CROSSING
+                  |
+                  v
+         DIRECTIONAL COUNTING
+                  |
+          +-------+-------+
+          |               |
+          v               v
+      CSV REPORTS    ANNOTATED VIDEO
+          |               |
+          +-------+-------+
+                  |
+                  v
+        STREAMLIT DASHBOARD
+```
 
-
-The system uses overlapping tiled inference to improve the detection of small objects, ByteTrack to maintain object identities, and virtual line-crossing logic to count objects based on movement direction.
-
-
-
-A Streamlit dashboard provides visual access to the generated video outputs, counting reports, and tracking analytics.
-
-
-
-\## Key Features
-
-
-
-\- Aerial video loading and frame processing.
-
-\- YOLO11 Nano object detection.
-
-\- Overlapping tiled inference for small-object detection.
-
-\- Non-Maximum Suppression to remove duplicate detections.
-
-\- ByteTrack-based object tracking.
-
-\- Virtual line-crossing detection.
-
-\- Directional object counting.
-
-\- Annotated video generation.
-
-\- CSV-based detection, tracking, and counting reports.
-
-\- Interactive Streamlit monitoring dashboard.
-
-
-
-\## Technology Stack
-
-
+## 🧰 Technology Stack
 
 | Component | Technology |
-
 |---|---|
-
-| Programming | Python |
-
+| Programming Language | Python 3.11 |
 | Object Detection | YOLO11 Nano |
-
 | Object Tracking | ByteTrack |
-
 | Computer Vision | OpenCV |
-
 | Numerical Processing | NumPy |
-
 | Data Analysis | Pandas |
-
+| Visualization | Plotly |
 | Dashboard | Streamlit |
-
 | Reporting | CSV |
 
+## 📊 Project Results
 
-
-\## System Architecture
-
-
-
-```text
-
-&#x20;                Aerial Video Input
-
-&#x20;                        |
-
-&#x20;                        v
-
-&#x20;               Video Preprocessing
-
-&#x20;                        |
-
-&#x20;                        v
-
-&#x20;            Overlapping Tiled Inference
-
-&#x20;                        |
-
-&#x20;                        v
-
-&#x20;               YOLO11 Nano Detection
-
-&#x20;                        |
-
-&#x20;                        v
-
-&#x20;            Non-Maximum Suppression
-
-&#x20;                        |
-
-&#x20;                        v
-
-&#x20;                ByteTrack Tracking
-
-&#x20;                        |
-
-&#x20;                        v
-
-&#x20;             Virtual Line-Crossing
-
-&#x20;                        |
-
-&#x20;                        v
-
-&#x20;              Directional Counting
-
-&#x20;                        |
-
-&#x20;             +----------+----------+
-
-&#x20;             |                     |
-
-&#x20;             v                     v
-
-&#x20;        CSV Reports          Annotated Video
-
-&#x20;             |                     |
-
-&#x20;             +----------+----------+
-
-&#x20;                        |
-
-&#x20;                        v
-
-&#x20;               Streamlit Dashboard
-
-```
-
-
-
-\## Project Results
-
-
-
-Tested using an aerial video with the following specifications:
-
-
+Tested on a recorded aerial video.
 
 | Parameter | Result |
-
 |---|---:|
+| Video Resolution | 3840 × 2160 |
+| Input Frame Rate | 30 FPS |
+| Total Frames | 300 |
+| Video Duration | 10 seconds |
+| Total Tiled Detections | 6,452 |
+| Tracking Records | 804 |
+| Unique Class-ID Pairs | 13 |
+| Counting Events | 4 |
+| Top-to-Bottom Crossings | 3 |
+| Bottom-to-Top Crossings | 1 |
+| Measured Processing Speed | Approximately 0.29 FPS |
 
-| Video resolution | 3840 × 2160 |
-
-| Input frame rate | 30 FPS |
-
-| Total frames | 300 |
-
-| Video duration | 10 seconds |
-
-| Total tiled detections | 6,452 |
-
-| Tracking records | 804 |
-
-| Unique class-ID pairs | 13 |
-
-| Counting events | 4 |
-
-| Top-to-bottom crossings | 3 |
-
-| Bottom-to-top crossings | 1 |
-
-| Measured processing speed | Approximately 0.29 FPS |
-
-
-
-\### Directional Counting Results
-
-
+### Directional Counting Results
 
 | Object | Top to Bottom | Bottom to Top | Total |
-
 |---|---:|---:|---:|
-
 | Person | 3 | 1 | 4 |
 
+*These are prototype results from the tested video. They have not been independently validated against ground-truth annotations.*
 
+## 🖥️ Dashboard Preview
 
-These are results from the tested video and the implemented tracking pipeline, not independently verified ground-truth measurements.
+The Streamlit dashboard provides an interactive interface for exploring object tracking and mission analytics.
 
+### Mission Dashboard
 
+![UAV Vision Dashboard](docs/screenshots/dashboard.png)
 
-\## Dashboard
+### Counting Output
 
+![UAV Vision Counting Output](docs/screenshots/counting_output.png)
 
+*Add both screenshots to `docs/screenshots/` using the filenames shown above.*
 
-The Streamlit dashboard includes:
-
-
-
-\- Mission Control
-
-\- AI Surveillance
-
-\- Object Intelligence
-
-\- Tracking Center
-
-\- System Architecture
-
-
-
-Dashboard screenshot:
-
-
-
-!\[UAV Vision Dashboard](docs/screenshots/dashboard.png)
-
-
-
-\## Project Structure
-
-
+## 📂 Project Structure
 
 ```text
-
 UAV-Vision-Monitoring/
-
 │
-
 ├── input/
-
+│   └── aerial_video.mp4
+│
 ├── output/
-
+│   ├── detected_video.mp4
+│   ├── tracked_video_v2.mp4
+│   └── uav_counting_video.mp4
+│
 ├── results/
-
+│   ├── detection_report.csv
+│   ├── tracking_report_v2.csv
+│   ├── counting_events.csv
+│   └── counting_summary.csv
+│
 ├── docs/
-
 │   └── screenshots/
-
+│       ├── dashboard.png
+│       └── counting_output.png
 │
-
-├── video\_processor.py
-
-├── object\_detector.py
-
-├── object\_tracker.py
-
-├── object\_counter.py
-
-├── test\_tiled\_detection.py
-
+├── video_processor.py
+├── object_detector.py
+├── object_tracker.py
+├── object_counter.py
+├── test_tiled_detection.py
 ├── dashboard.py
-
-│
-
+├── config.py
 ├── requirements.txt
-
 ├── README.md
-
-└── .gitignore
-
+├── .gitignore
+└── LICENSE.txt
 ```
 
+## ⚙️ Installation and Setup
 
-
-\## Installation and Setup
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the repository
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
+git clone YOUR_GITHUB_REPOSITORY_URL
 cd UAV-Vision-Monitoring
-
 ```
 
-
-
-\### 2. Create a virtual environment
-
-
+### 2. Create a virtual environment
 
 ```bash
-
 python -m venv venv
-
 ```
-
-
 
 Activate on Windows:
 
-
-
-```bash
-
-venv\\Scripts\\activate
-
+```cmd
+venv\Scripts\activate
 ```
 
-
-
-\### 3. Install dependencies
-
-
+### 3. Install dependencies
 
 ```bash
-
 python -m pip install -r requirements.txt
-
 ```
 
-
-
-\### 4. Add input video
-
-
+### 4. Add the input video
 
 Place your aerial video at:
 
+```text
+input/aerial_video.mp4
+```
 
+### 5. Run video preprocessing
+
+```bash
+python video_processor.py
+```
+
+### 6. Run object detection
+
+```bash
+python object_detector.py
+```
+
+### 7. Run object tracking
+
+```bash
+python object_tracker.py
+```
+
+### 8. Run object counting
+
+```bash
+python object_counter.py
+```
+
+### 9. Launch the dashboard
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+Open the dashboard:
 
 ```text
-
-input/aerial\_video.mp4
-
-```
-
-
-
-\### 5. Run video processing
-
-
-
-```bash
-
-python video\_processor.py
-
-```
-
-
-
-\### 6. Run object detection
-
-
-
-```bash
-
-python object\_detector.py
-
-```
-
-
-
-\### 7. Run object tracking
-
-
-
-```bash
-
-python object\_tracker.py
-
-```
-
-
-
-\### 8. Run object counting
-
-
-
-```bash
-
-python object\_counter.py
-
-```
-
-
-
-\### 9. Launch the dashboard
-
-
-
-```bash
-
-streamlit run dashboard.py
-
-```
-
-
-
-Open the local dashboard at:
-
-
-
-```text
-
 http://localhost:8501
-
 ```
 
+Run the processing modules in the required order to generate the data and video files used by the dashboard.
 
+## ⚠️ Limitations
 
-Run the processing modules in the required order to generate their output files before opening the corresponding dashboard sections.
+- The current prototype processes recorded aerial video rather than a live drone camera stream.
+- Processing speed was approximately 0.29 FPS in the tested tiled pipeline.
+- Small-object detection and tracking may be affected by object size, camera angle, and detection confidence.
+- Counting results have not yet been validated against independently annotated ground truth.
+- The illustrative mission and aircraft visualizations are not live GPS telemetry.
 
+## 🚀 Future Enhancements
 
+- Optimize inference for edge devices.
+- Improve small-object detection and tracking consistency.
+- Integrate live UAV camera streams.
+- Add GPS and telemetry integration.
+- Develop real-time mission monitoring.
+- Evaluate detection precision, recall, and counting accuracy using annotated datasets.
+- Add automated tracking playback and mission alerts.
 
-\## Limitations and Future Improvements
+## 👨‍💻 Author
 
+Sreeharsha Medipally
 
-
-\### Current Limitations
-
-
-
-\- The prototype uses recorded aerial video rather than a live drone camera.
-
-\- Processing speed is approximately 0.29 FPS in the tested tiled pipeline.
-
-\- Small-object detection and tracking can be affected by object size, camera angle, and detection confidence.
-
-\- Counting results have not yet been validated against independently annotated ground truth.
-
-
-
-\### Future Enhancements
-
-
-
-\- Optimize inference for edge devices.
-
-\- Improve small-object detection and tracking consistency.
-
-\- Integrate live UAV camera streams.
-
-\- Add GPS and telemetry integration.
-
-\- Implement real-time mission monitoring.
-
-\- Evaluate detection precision, recall, and counting accuracy using annotated datasets.
-
-
-
-\## Author
-
-
-
-\*\*Sreeharsha Medipally\*\*
-
-
-
-Computer Science and Engineering (Data Science)
-
-
+B.Tech – Computer Science and Engineering (Data Science)
 
 Technical Interests: Computer Vision, Artificial Intelligence, Python, Full-Stack Development, and UAV Monitoring Systems.
 
+---
 
-
-\---
-
-
-
-\*Developed as a computer vision and AI prototype for aerial object detection, tracking, and monitoring.\*
-
+*Developed as an aerial computer vision and AI prototype for object detection, tracking, and monitoring.*
