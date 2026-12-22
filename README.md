@@ -14,7 +14,7 @@ The system uses YOLO11 Nano with tiled inference to process high-resolution aeri
 
 An interactive Streamlit dashboard provides visual access to detection outputs, tracking analytics, and object-counting results.
 
-**Project scope:** This implementation currently processes recorded aerial video. Live drone streaming and real-time edge deployment are planned future enhancements.
+Project scope: This implementation currently processes recorded aerial video. Live drone streaming and real-time edge deployment are planned future enhancements.
 
 ## 🎯 Project Objectives
 
@@ -167,11 +167,6 @@ UAV-Vision-Monitoring/
 │       ├── dashboard.png
 │       └── counting_output.png
 │
-├── scripts/
-│   ├── detection.py
-│   ├── tracking.py
-│   └── counting.py
-│
 ├── results/
 │   ├── detection_report.csv
 │   ├── tracking_report_v2.csv
@@ -179,20 +174,48 @@ UAV-Vision-Monitoring/
 │   ├── counting_summary.csv
 │   └── crossing_debug.csv
 │
-├── output/
-│   ├── detected_video.mp4
-│   ├── tracked_video.mp4
-│   ├── tracked_video_v2.mp4
-│   └── uav_counting_video.mp4
-│
+├── analyze_crossings.py
+├── config.py
+├── counter.py
 ├── dashboard.py
+├── inspect_crossings.py
+├── inspect_results.py
+├── main.py
+├── object_counter.py
+├── object_detector.py
+├── object_tracker.py
+├── test_tiled_detection.py
+├── video_processor.py
+│
 ├── requirements.txt
 ├── README.md
-├── LICENSE
+├── LICENSE.txt
 └── .gitignore
 ```
 
-Note: This is an illustrative structure. Some generated videos, input files, and local model weights may be excluded from Git. Adjust the script filenames and folders to match the actual repository.*
+### Folder and File Description
+
+| File / Folder | Description |
+|---|---|
+| `docs/screenshots/` | Stores dashboard and counting screenshots |
+| `results/` | Stores generated detection, tracking, and counting reports |
+| `analyze_crossings.py` | Analyzes object crossing events |
+| `config.py` | Contains project configuration settings |
+| `counter.py` | Counting-related processing |
+| `dashboard.py` | Streamlit monitoring dashboard |
+| `inspect_crossings.py` | Inspects object crossing results |
+| `inspect_results.py` | Examines generated reports |
+| `main.py` | Main project execution script |
+| `object_counter.py` | Object counting implementation |
+| `object_detector.py` | Object detection implementation |
+| `object_tracker.py` | Object tracking implementation |
+| `test_tiled_detection.py` | Tests tiled object detection |
+| `video_processor.py` | Video processing functionality |
+| `requirements.txt` | Python dependencies |
+| `README.md` | Project documentation |
+| `LICENSE.txt` | Project license |
+| `.gitignore` | Files excluded from Git tracking |
+
 
 ## ⚙️ Installation and Setup
 
